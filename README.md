@@ -62,7 +62,7 @@ The messages are described in [docs/protocol.md](docs/protocol.md). Traffic is n
 
 ## Measured
 
-Taken on one laptop (i5-8265U) and one TV (HiSilicon, Android 9) over Wi-Fi. The casting figures are from version 1.0.
+Taken on one laptop (i5-8265U) and one TV (HiSilicon, Android 9) over Wi-Fi. Unless noted under Status, the casting figures are from version 1.0.
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ Taken on one laptop (i5-8265U) and one TV (HiSilicon, Android 9) over Wi-Fi. The
 
 ## Status
 
-Tested on one TV, a HiSilicon set on Android 9, from a Windows 11 laptop. Checked there with 1.1: the remote, the app list, screenshots, installing the TV app, pairing with it, and playing a test clip on it. Screen casting was checked with 1.0, at 60 fps. The casting code has changed since then and has not been run against a real screen again.
+Tested on one TV, a HiSilicon set on Android 9, from a Windows 11 laptop. Checked there with 1.1: the remote, the app list, screenshots, installing the TV app, pairing with it, and playing a test clip on it. Screen casting with 1.1 was checked over ADB in a short run: about 60 fps with a median delay of 23 to 27 ms, and Stop casting ended it. Sound was not checked in that run.
 
 Not tested: other TVs, choosing a second monitor, casting for hours, lip sync, a TV restart while Parda is open, and the update from one release to the next.
 
