@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The palette of windows\src\canvas.h; Theme.java has the same for drawing. -->
+<resources>
+    <color name="ink">#1C1216</color>
+    <color name="plum">#28191F</color>
+    <color name="velvet">#8E2339</color>
+    <color name="ivory">#F6ECDD</color>
+    <color name="muted">#AB949A</color>
+    <color name="marigold">#F2A93B</color>
+</resources>

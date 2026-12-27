@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Four folds across the 108dp launcher icon, one gradient mirrored. -->
+<gradient xmlns:android="http://schemas.android.com/apk/res/android"
+    android:endColor="#A22D45"
+    android:endX="13.5"
+    android:startColor="#76182D"
+    android:startX="0"
+    android:tileMode="mirror"
+    android:type="linear" />

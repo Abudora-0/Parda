@@ -46,6 +46,10 @@ Then pick how your TV connects. The laptop and the TV need to be on the same Wi-
 
 With ADB debugging on, the "Put Parda on TV" button in Settings installs the TV app for you. The first time a laptop connects to the TV app, the TV shows a four digit code to type on the laptop.
 
+## Android phone app
+
+[android/](android/) holds a phone version with the same remote, casting and apps pages. It builds and has been run on the TV as a stand-in device, but screen capture and sound have not been tried on a real phone, so there is no download for it yet. Its [notes](android/README.md) say what was tested.
+
 ## How it works
 
 <img src="assets/how-it-works.svg" alt="The laptop captures, encodes and sends each frame over Wi-Fi; the TV decodes it and reports when it has been shown">
@@ -102,6 +106,7 @@ powershell -ExecutionPolicy Bypass -File .\windows\build.ps1
 | `windows` | The laptop app in C++, drawn with Direct2D |
 | `tv` | The ADB helper (Java) |
 | `tv-app` | The Android TV app |
+| `android` | The Android phone app |
 | `tools` | SDK lookup, icon generator and a test client |
 | `site` | The website |
 | `docs` | The protocol |
