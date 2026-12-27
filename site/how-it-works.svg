@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">How Parda works</title>
+  <desc id="desc">The laptop captures its screen, encodes it as video on the graphics chip and sends it over Wi-Fi. The TV decodes it in hardware and reports each frame it has shown. Key presses travel the same way.</desc>
+  <style>
+    text { font-family: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; fill: #f6ecdd; }
+    .muted { fill: #ab949a; }
+    .small { font-size: 15px; }
+    .name { font-size: 19px; font-weight: 600; }
+    .frame { animation: right 1.6s linear infinite; }
+    .key { animation: right 2.4s linear infinite; }
+    .ack { animation: left 1.6s linear infinite; }
+    .ball { animation: bounce 3.2s ease-in-out infinite alternate; }
+    .onTv { animation-delay: .12s; }
+    .step rect { stroke: #452c37; fill: #28191f; animation: light 4.8s infinite; }
+    @keyframes right { from { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { transform: translateX(268px); opacity: 0; } }
+    @keyframes left { from { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { transform: translateX(-268px); opacity: 0; } }
+    @keyframes bounce { from { transform: translate(0, 0); } to { transform: translate(120px, 46px); } }
+    @keyframes light { 0%, 25% { stroke: #f2a93b; fill: #36222b; } 30%, 100% { stroke: #452c37; fill: #28191f; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="960" height="400" rx="20" fill="#1c1216"/>
+
+  <!-- laptop -->
+  <rect x="52" y="62" width="232" height="148" rx="10" fill="#0b0708"/>
+  <rect x="62" y="72" width="212" height="128" rx="3" fill="#36222b"/>
+  <rect x="74" y="84" width="70" height="8" rx="4" fill="#ab949a" opacity=".6"/>
+  <g class="ball"><rect x="78" y="104" width="54" height="36" rx="6" fill="#f2a93b"/></g>
+  <path d="M30 214h276l-12 14H42z" fill="#452c37"/>
+  <text class="name" x="168" y="260" text-anchor="middle">Your laptop</text>
+
+  <!-- TV -->
+  <rect x="660" y="44" width="252" height="162" rx="10" fill="#0b0708"/>
+  <rect x="670" y="54" width="232" height="142" rx="3" fill="#36222b"/>
+  <rect x="682" y="67" width="78" height="9" rx="4" fill="#ab949a" opacity=".6"/>
+  <g class="ball onTv"><rect x="687" y="89" width="60" height="40" rx="6" fill="#f2a93b"/></g>
+  <path d="M670 54h22c-4 50-10 100-22 142z M902 54h-22c4 50 10 100 22 142z" fill="#8e2339"/>
+  <rect x="774" y="206" width="24" height="12" fill="#452c37"/>
+  <rect x="736" y="218" width="100" height="6" rx="3" fill="#452c37"/>
+  <text class="name" x="786" y="260" text-anchor="middle">Your TV</text>
+
+  <!-- the three streams -->
+  <text class="small muted" x="472" y="62" text-anchor="middle">picture and sound</text>
+  <path d="M330 82h284" stroke="#452c37" stroke-width="2"/>
+  <g fill="#f2a93b">
+    <rect class="frame" x="330" y="74" width="24" height="16" rx="3"/>
+    <rect class="frame" x="330" y="74" width="24" height="16" rx="3" style="animation-delay:.4s"/>
+    <rect class="frame" x="330" y="74" width="24" height="16" rx="3" style="animation-delay:.8s"/>
+    <rect class="frame" x="330" y="74" width="24" height="16" rx="3" style="animation-delay:1.2s"/>
+  </g>
+  <text class="small muted" x="472" y="122" text-anchor="middle">keys and text</text>
+  <path d="M330 142h284" stroke="#452c37" stroke-width="2"/>
+  <g fill="#f6ecdd">
+    <circle class="key" cx="338" cy="142" r="6"/>
+    <circle class="key" cx="338" cy="142" r="6" style="animation-delay:1.1s"/>
+  </g>
+  <text class="small muted" x="472" y="182" text-anchor="middle">"frame shown", so nothing piles up</text>
+  <path d="M330 202h284" stroke="#452c37" stroke-width="2"/>
+  <g fill="#7cc68d">
+    <circle class="ack" cx="606" cy="202" r="4"/>
+    <circle class="ack" cx="606" cy="202" r="4" style="animation-delay:.4s"/>
+    <circle class="ack" cx="606" cy="202" r="4" style="animation-delay:.8s"/>
+    <circle class="ack" cx="606" cy="202" r="4" style="animation-delay:1.2s"/>
+  </g>
+
+  <!-- what happens to each frame -->
+  <g class="step">
+    <rect x="30" y="292" width="210" height="80" rx="12"/>
+    <text class="name" x="48" y="324">Capture</text>
+    <text class="small muted" x="48" y="350">only when it changes</text>
+  </g>
+  <g class="step">
+    <rect x="260" y="292" width="210" height="80" rx="12" style="animation-delay:1.2s"/>
+    <text class="name" x="278" y="324">Encode</text>
+    <text class="small muted" x="278" y="350">H.264 on the graphics chip</text>
+  </g>
+  <g class="step">
+    <rect x="490" y="292" width="210" height="80" rx="12" style="animation-delay:2.4s"/>
+    <text class="name" x="508" y="324">Send</text>
+    <text class="small muted" x="508" y="350">directly over your Wi-Fi</text>
+  </g>
+  <g class="step">
+    <rect x="720" y="292" width="210" height="80" rx="12" style="animation-delay:3.6s"/>
+    <text class="name" x="738" y="324">Show</text>
+    <text class="small muted" x="738" y="350">decoded by the TV's chip</text>
+  </g>
+</svg>

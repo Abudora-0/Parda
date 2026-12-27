@@ -1,0 +1,3 @@
+The Windows installer includes adb.exe, AdbWinApi.dll and AdbWinUsbApi.dll from Google's Android
+SDK Platform Tools. They come from the Android Open Source Project and are licensed under the Apache
+License 2.0. Their full notices are in third_party/adb-NOTICE.txt.

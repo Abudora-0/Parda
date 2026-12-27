@@ -1,0 +1,8 @@
+out/
+tools/local.ps1
+*.keystore
+*.apk
+*.log
+*.ini
+__pycache__/
+.vercel/
