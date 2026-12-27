@@ -160,6 +160,16 @@ void uninstall() {
     start(L"cmd.exe /c ping -n 3 127.0.0.1 >nul & rmdir /s /q \"" + dir + L"\"");
 }
 
+// Whole words only: a substring test reads --installed as --install.
+bool hasFlag(const std::wstring& commandLine, const wchar_t* flag) {
+    size_t length = wcslen(flag);
+    for (size_t at = commandLine.find(flag); at != std::wstring::npos; at = commandLine.find(flag, at + length)) {
+        wchar_t next = commandLine[at + length];
+        if ((at == 0 || commandLine[at - 1] == L' ') && (next == L'\0' || next == L' ')) return true;
+    }
+    return false;
+}
+
 }  // namespace
 
 std::wstring assetPath(const wchar_t* name) {
@@ -176,7 +186,7 @@ std::wstring assetPath(const wchar_t* name) {
 }
 
 bool runSetup(const std::wstring& commandLine) {
-    if (commandLine.find(L"--uninstall") != std::wstring::npos) {
+    if (hasFlag(commandLine, L"--uninstall")) {
         uninstall();
         return true;
     }
@@ -185,11 +195,10 @@ bool runSetup(const std::wstring& commandLine) {
     std::wstring name = self;
     name = name.substr(name.find_last_of(L'\\') + 1);
     bool setup = _wcsnicmp(name.c_str(), L"PardaSetup", 10) == 0 ||
-                 commandLine.find(L"--install") != std::wstring::npos ||
-                 commandLine.find(L"--update") != std::wstring::npos;
+                 hasFlag(commandLine, L"--install") || hasFlag(commandLine, L"--update");
     if (!setup) return false;
     if (install()) {
-        if (commandLine.find(L"--quiet") == std::wstring::npos) {
+        if (!hasFlag(commandLine, L"--quiet")) {
             start(L"\"" + installDir() + L"Parda.exe\" --installed");
         }
     } else {
