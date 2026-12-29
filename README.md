@@ -8,12 +8,14 @@ Cast your Windows laptop to an Android TV, and run the TV from the laptop.
 
 [Website](https://parda-black.vercel.app) · [Download](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) · [Protocol](docs/protocol.md)
 
+English · [اردو](docs/i18n/README.ur.md) · [हिन्दी](docs/i18n/README.hi.md) · [Español](docs/i18n/README.es.md) · [简体中文](docs/i18n/README.zh-CN.md) · [العربية](docs/i18n/README.ar.md) · [Français](docs/i18n/README.fr.md) · [Português](docs/i18n/README.pt-BR.md)
+
 [![Release](https://img.shields.io/github/v/release/Abudora-0/Parda?style=flat-square&labelColor=1c1216&color=f2a93b)](https://github.com/Abudora-0/Parda/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Abudora-0/Parda/total?style=flat-square&labelColor=1c1216&color=8e2339)](https://github.com/Abudora-0/Parda/releases)
 [![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-8e2339?style=flat-square&labelColor=1c1216)](#download)
 [![Android TV](https://img.shields.io/badge/Android%20TV-supported-8e2339?style=flat-square&labelColor=1c1216)](#download)
 [![C++ and Java](https://img.shields.io/badge/C%2B%2B%20%2B%20Java-no%20third--party%20libraries-8e2339?style=flat-square&labelColor=1c1216)](#build)
-[![MIT licence](https://img.shields.io/github/license/Abudora-0/Parda?style=flat-square&labelColor=1c1216&color=8e2339)](LICENSE)
+[![PolyForm Noncommercial licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-8e2339?style=flat-square&labelColor=1c1216)](LICENSE)
 
 <img src="site/img/remote.jpg" width="820" alt="Parda's Remote page: an on-screen remote beside a live picture of the TV">
 
@@ -117,4 +119,4 @@ The installer includes `adb` from Google's [Android SDK Platform Tools](https://
 
 ## Licence
 
-[MIT](LICENSE)
+[PolyForm Noncommercial License 1.0.0](LICENSE). You can use, change and share it for free for noncommercial purposes. Selling it or using it commercially is not allowed.
