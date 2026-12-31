@@ -133,10 +133,6 @@ std::string deviceName(const std::string& address) {
     return name == "null" ? "" : name;
 }
 
-std::string hostOf(const std::string& address) {
-    return address.substr(0, address.find(':'));
-}
-
 int portOf(const std::string& address) {
     size_t colon = address.find(':');
     return colon == std::string::npos ? 0 : atoi(address.c_str() + colon + 1);

@@ -38,13 +38,11 @@ std::wstring installDir() {
 }
 
 bool writeResource(int id, const std::wstring& path) {
-    HRSRC found = FindResourceW(nullptr, MAKEINTRESOURCEW(id), RT_RCDATA);
-    if (!found) return false;
-    HGLOBAL loaded = LoadResource(nullptr, found);
-    DWORD size = SizeofResource(nullptr, found);
+    std::vector<uint8_t> data = resource(id);
+    if (data.empty()) return false;
     FILE* file = _wfopen(path.c_str(), L"wb");
     if (!file) return false;
-    bool ok = fwrite(LockResource(loaded), 1, size, file) == size;
+    bool ok = fwrite(data.data(), 1, data.size(), file) == data.size();
     fclose(file);
     return ok;
 }
@@ -171,6 +169,13 @@ bool hasFlag(const std::wstring& commandLine, const wchar_t* flag) {
 }
 
 }  // namespace
+
+std::vector<uint8_t> resource(int id) {
+    HRSRC found = FindResourceW(nullptr, MAKEINTRESOURCEW(id), RT_RCDATA);
+    if (!found) return {};
+    auto* bytes = static_cast<const uint8_t*>(LockResource(LoadResource(nullptr, found)));
+    return std::vector<uint8_t>(bytes, bytes + SizeofResource(nullptr, found));
+}
 
 std::wstring assetPath(const wchar_t* name) {
     std::wstring beside = exeDir() + name;

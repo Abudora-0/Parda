@@ -9,8 +9,11 @@ import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.URLEncoder;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.HashSet;
@@ -18,6 +21,8 @@ import java.util.List;
 import java.util.Set;
 
 final class Apps {
+    private static final String YOUTUBE = "com.google.android.youtube.tv";
+
     private static PackageManager packages;
 
     /** One "package/activity TAB label" line per launchable app. */
@@ -88,6 +93,29 @@ final class Apps {
     static void open(String address) throws IOException {
         if (!address.startsWith("http://") && !address.startsWith("https://")) return;
         run("am", "start", "-a", "android.intent.action.VIEW", "-d", address);
+    }
+
+    // False when YouTube is not on screen or there is nothing to search for.
+    static boolean searchYouTube(String query) throws IOException {
+        if (query.isEmpty() || !inFront(YOUTUBE)) return false;
+        run("am", "start", "-a", "android.intent.action.VIEW", "-p", YOUTUBE,
+                "-d", "https://www.youtube.com/results?search_query=" + URLEncoder.encode(query, "UTF-8"));
+        return true;
+    }
+
+    private static boolean inFront(String name) throws IOException {
+        Process dump = new ProcessBuilder("dumpsys", "window").redirectErrorStream(true).start();
+        BufferedReader lines = new BufferedReader(new InputStreamReader(dump.getInputStream()));
+        try {
+            String line;
+            while ((line = lines.readLine()) != null) {
+                if (line.contains("mCurrentFocus")) return line.contains(name + "/");
+            }
+            return false;
+        } finally {
+            lines.close();
+            dump.destroy();
+        }
     }
 
     static void launch(String component) throws IOException {

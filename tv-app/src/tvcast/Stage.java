@@ -1,6 +1,8 @@
 package tvcast;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -23,7 +25,7 @@ final class Stage extends View {
     private static final int MARIGOLD = 0xfff2a93b;
     private static final long OPEN_MS = 600;
 
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint fold = new Paint();
     private final Typeface condensed = Typeface.create("sans-serif-condensed", Typeface.BOLD);
     private final Typeface regular = Typeface.create("sans-serif", Typeface.NORMAL);
@@ -33,9 +35,20 @@ final class Stage extends View {
     private String[] ways;
     private boolean mirroring;
     private long openedAt;
+    private final Bitmap logo;
+    private final Bitmap wordmark;
 
     Stage(Context context) {
         super(context);
+        logo = art("icon");
+        wordmark = art("wordmark");
+    }
+
+    private Bitmap art(String name) {
+        int id = getResources().getIdentifier(name, "drawable", getContext().getPackageName());
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inScaled = false;
+        return BitmapFactory.decodeResource(getResources(), id, options);
     }
 
     void show(String heading, String detail, String code) {
@@ -84,8 +97,9 @@ final class Stage extends View {
         RectF panel = new RectF(half - unit * 9, unit * 3, half + unit * 9, unit * 17);
         canvas.drawRoundRect(panel, unit, unit, paint);
 
-        mark(canvas, half - unit * 1.6f, unit * 4.2f, unit * 3.2f);
-        text(canvas, "Parda", half, unit * 9.4f, unit * 1.7f, IVORY, condensed);
+        canvas.drawBitmap(logo, null, new RectF(half - unit * 1.8f, unit * 3.6f, half + unit * 1.8f, unit * 7.2f), paint);
+        canvas.drawBitmap(wordmark, null, new RectF(half - unit * 2.9f, unit * 7.4f, half + unit * 2.9f, unit * 9.62f),
+                paint);
         text(canvas, heading, half, unit * 11.4f, unit * 1.0f, MARIGOLD, condensed);
         if (ways != null) {
             for (int i = 0; i < ways.length; i++) {
@@ -114,15 +128,6 @@ final class Stage extends View {
                     null, Shader.TileMode.CLAMP));
             canvas.drawRect(x, 0, x + step + 1, height, fold);
         }
-    }
-
-    private void mark(Canvas canvas, float x, float y, float size) {
-        float s = size / 160f;
-        paint.setColor(IVORY);
-        canvas.drawRoundRect(new RectF(x + 4 * s, y, x + 44 * s, y + 160 * s), 12 * s, 12 * s, paint);
-        canvas.drawRoundRect(new RectF(x + 4 * s, y, x + 156 * s, y + 112 * s), 30 * s, 30 * s, paint);
-        paint.setColor(MARIGOLD);
-        canvas.drawRoundRect(new RectF(x + 44 * s, y + 30 * s, x + 126 * s, y + 82 * s), 10 * s, 10 * s, paint);
     }
 
     private void text(Canvas canvas, String value, float x, float y, float size, int color, Typeface face) {

@@ -14,7 +14,6 @@ struct FontSpec {
 };
 
 const FontSpec Fonts[] = {
-    {L"Bahnschrift", L"Segoe UI", 22, DWRITE_FONT_WEIGHT_SEMI_BOLD},                 // Wordmark
     {L"Bahnschrift", L"Segoe UI", 26, DWRITE_FONT_WEIGHT_SEMI_BOLD},                 // Title
     {L"Segoe UI Variable Display", L"Segoe UI", 15, DWRITE_FONT_WEIGHT_SEMI_BOLD},   // Heading
     {L"Segoe UI Variable Text", L"Segoe UI", 14, DWRITE_FONT_WEIGHT_NORMAL},         // Body

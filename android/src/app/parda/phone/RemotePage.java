@@ -9,6 +9,7 @@ final class RemotePage extends Ui.Page {
     private final View pad;
     private final View navigation;
     private final View typing;
+    private final TypeField field;
     private final TextView limited;
 
     RemotePage(MainActivity activity) {
@@ -44,11 +45,17 @@ final class RemotePage extends Ui.Page {
 
         LinearLayout box = Theme.column(activity);
         box.addView(Theme.heading(activity, "Type on the TV"));
-        box.addView(new TypeField(activity, app.link), Theme.below(box, 8));
+        field = new TypeField(activity, app.link);
+        box.addView(field, Theme.below(box, 8));
         box.addView(Theme.text(activity, "Send on your keyboard presses Enter on the TV.", 12, Theme.MUTED),
                 Theme.below(box, 6));
         typing = box;
         body.addView(typing, Theme.below(body, 20));
+    }
+
+    /** OK, Back or Home left the TV's text box, so what was typed is no longer there to edit. */
+    void forgetTyped() {
+        field.forget();
     }
 
     private LinearLayout keys(View... keys) {

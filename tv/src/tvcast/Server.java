@@ -64,7 +64,7 @@ public final class Server {
                 try {
                     switch (type) {
                         case Proto.KEY:
-                            input.key(data.get(), data.getShort());
+                            input.remoteKey(data.get(), data.getShort());
                             break;
                         case Proto.TEXT:
                             input.text(new String(buffer, 0, length, UTF8));

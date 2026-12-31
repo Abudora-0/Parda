@@ -28,6 +28,27 @@ final class Store {
         } catch (JSONException e) {
             tvs.clear();
         }
+        mergeSameTv();
+    }
+
+    // Older versions could save one TV twice. Its debugging entry does more, so that one stays,
+    // under the name the Parda app gave.
+    private void mergeSameTv() {
+        Tv chosen = current();
+        for (int i = 0; i < tvs.size(); i++) {
+            for (int j = tvs.size() - 1; j > i; j--) {
+                Tv first = tvs.get(i);
+                Tv second = tvs.get(j);
+                if (!first.host.equals(second.host)) continue;
+                Tv keep = first.kind == Tv.ADB ? first : second;
+                Tv drop = keep == first ? second : first;
+                if (drop.kind == Tv.APP) keep.name = drop.name;
+                if (chosen == drop) chosen = keep;
+                tvs.set(i, keep);
+                tvs.remove(j);
+            }
+        }
+        current = chosen == null ? 0 : tvs.indexOf(chosen);
     }
 
     Tv current() {
@@ -44,6 +65,14 @@ final class Store {
                 current = i;
                 save();
                 return saved;
+            }
+            if (saved.host.equals(tv.host)) {
+                // One entry for each TV: picking its other route replaces the saved one.
+                if (tv.name.equals(tv.host)) tv.name = saved.name;
+                tvs.set(i, tv);
+                current = i;
+                save();
+                return tv;
             }
         }
         tvs.add(tv);
@@ -62,6 +91,8 @@ final class Store {
     boolean knows(Tv tv) {
         for (Tv saved : tvs) {
             if (saved.same(tv)) return true;
+            // A TV saved with debugging does not also need its Parda app entry.
+            if (tv.kind == Tv.APP && saved.kind == Tv.ADB && saved.host.equals(tv.host)) return true;
         }
         return false;
     }

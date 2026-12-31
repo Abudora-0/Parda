@@ -179,10 +179,11 @@ void Finder::run(HWND window, UINT message) {
         std::vector<std::string> open = scanAdb(own);
         std::lock_guard<std::mutex> lock(mutex_);
         for (const std::string& address : open) {
-            if (std::none_of(found_.begin(), found_.end(),
-                             [&](const Tv& t) { return !t.app && t.address == address; })) {
-                found_.push_back({L"", address, "", false});
-            }
+            auto same = std::find_if(found_.begin(), found_.end(),
+                                     [&](const Tv& t) { return hostOf(t.address) == hostOf(address); });
+            // A TV with both is listed once, by its app's name but reached through debugging.
+            if (same == found_.end()) found_.push_back({L"", address, "", false});
+            else if (same->app) *same = {same->name, address, "", false};
         }
     }
     busy_ = false;

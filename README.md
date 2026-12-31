@@ -26,7 +26,7 @@ Parda means curtain. It puts your laptop's or phone's screen and sound on the TV
 ## What it does
 
 - Casts the screen and sound at 720p, 60 or 30 frames a second. Start it from the app, the tray, or Ctrl+Alt+T in any program.
-- Works as the remote, by mouse or keyboard, and types on the TV.
+- Works as the remote, by mouse or keyboard. Just start typing and the words appear on the TV.
 - Shows what the TV is showing, and saves a screenshot of it to Pictures.
 - Opens the TV's apps and web links, and installs an APK you drop on the window.
 - Finds TVs by itself and remembers several.

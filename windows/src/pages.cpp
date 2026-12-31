@@ -174,7 +174,7 @@ std::wstring fit(Canvas& g, std::wstring text, float width, Font font) {
 void topBar(App& app) {
     Canvas& g = app.canvas;
     g.image(app.logo, box(22, 16, 32, 32));
-    g.text(AppName, box(64, 16, 110, 32), Font::Wordmark, color::Ivory);
+    g.image(app.wordmark, box(64, 15, 89, 34));
 
     const struct {
         Page page;
@@ -244,9 +244,13 @@ void roundKey(App& app, float x, float y, float radius, wchar_t icon, const wcha
 }
 
 // False once we know the TV only takes volume and playback keys.
+}  // namespace
+
 bool hasRemote(const App& app) {
     return app.link->state() != Link::State::Connected || (app.link->features() & proto::Remote);
 }
+
+namespace {
 
 void remoteBody(App& app) {
     Canvas& g = app.canvas;
@@ -357,14 +361,15 @@ void remotePage(App& app) {
     }
     tvPicture(app);
     if (hasRemote(app)) {
-        textField(app, box(384, 492, 596, 44), app.typed, L"Click here to type on the TV", Field::TvText);
+        textField(app, box(384, 492, 596, 44), app.typed, L"Just start typing and it goes to the TV", Field::TvText);
     } else {
         g.text(L"Typing also needs ADB debugging.", box(384, 492, 596, 44), Font::Small, color::Muted);
     }
 
-    const wchar_t* shortcuts[][2] = {{L"Arrows", L"Move"},   {L"Enter", L"OK"},       {L"Backspace", L"Back"},
-                                     {L"Home", L"Home"},     {L"Space", L"Play"},     {L"+  -", L"Volume"},
-                                     {L"M", L"Mute"}};
+    const wchar_t* shortcuts[][2] = {{L"Arrows", L"Move"},           {L"Enter", L"OK"},
+                                     {L"Esc", L"Back"},             {L"Home", L"Home"},
+                                     {L"Ctrl+Space", L"Play"},      {L"Ctrl+\u2191 \u2193", L"Volume"},
+                                     {L"Ctrl+M", L"Mute"},          {L"Ctrl+F", L"Search"}};
     float x = 384, y = 556;
     for (const auto& s : shortcuts) {
         float cap = g.textWidth(s[0], Font::Small) + 16, label = g.textWidth(s[1], Font::Small);
@@ -584,7 +589,9 @@ void settingsPage(App& app) {
     int listed = 0;
     for (const Tv& tv : app.finder.found()) {
         bool known = std::any_of(app.settings.tvs.begin(), app.settings.tvs.end(), [&](const Tv& t) {
-            return (!tv.id.empty() && t.id == tv.id) || (t.app == tv.app && t.address == tv.address);
+            // A TV saved with debugging does not also need its Parda app entry.
+            return (!tv.id.empty() && t.id == tv.id) || (t.app == tv.app && t.address == tv.address) ||
+                   (tv.app && !t.app && hostOf(t.address) == hostOf(tv.address));
         });
         if (known || listed == 4) continue;
         listed++;

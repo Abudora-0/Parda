@@ -23,7 +23,7 @@ constexpr float WindowWidth = 1040, WindowHeight = 640, HeaderHeight = 64;
 namespace key {
 constexpr uint16_t Home = 3, Back = 4, Up = 19, Down = 20, Left = 21, Right = 22, Ok = 23, VolumeUp = 24,
                    VolumeDown = 25, Enter = 66, Delete = 67, Menu = 82, PlayPause = 85, Rewind = 89,
-                   Forward = 90, Mute = 164;
+                   Forward = 90, Search = 84, Mute = 164;
 }
 
 enum class Page { Remote, Cast, Apps, Settings };
@@ -52,9 +52,10 @@ struct App {
     Page page = Page::Remote;
     Field field = Field::None;
     std::wstring typed, address, url, code;  // code: the pairing digits typed so far
+    bool composing = false;                   // typing on the TV, so Enter submits instead of pressing OK
     std::vector<TvApp> apps;
     std::map<std::string, Canvas::Image> icons;
-    Canvas::Image logo, picture;
+    Canvas::Image logo, wordmark, picture;
     unsigned pictureCount = 0;  // of the picture currently decoded
     std::vector<float> delays;  // recent cast latencies, for the graph
     std::wstring toast;
@@ -107,5 +108,6 @@ void showToast(App& app, const std::wstring& message);
 void openLog();
 void openWebsite();
 void openSetupGuide();
+bool hasRemote(const App& app);
 void minimizeWindow(App& app);
 void closeWindow(App& app);

@@ -109,6 +109,7 @@ const Hit* hitAt(float x, float y) {
     return nullptr;
 }
 
+// Letters, Space and Backspace are left alone: they are for typing on the TV.
 uint16_t keyFor(WPARAM virtualKey) {
     switch (virtualKey) {
         case VK_UP: return key::Up;
@@ -116,16 +117,9 @@ uint16_t keyFor(WPARAM virtualKey) {
         case VK_LEFT: return key::Left;
         case VK_RIGHT: return key::Right;
         case VK_RETURN: return key::Ok;
-        case VK_BACK:
         case VK_ESCAPE: return key::Back;
         case VK_HOME: return key::Home;
         case VK_APPS: return key::Menu;
-        case VK_SPACE: return key::PlayPause;
-        case VK_ADD:
-        case VK_OEM_PLUS: return key::VolumeUp;
-        case VK_SUBTRACT:
-        case VK_OEM_MINUS: return key::VolumeDown;
-        case 'M': return key::Mute;
         default: return 0;
     }
 }
@@ -145,14 +139,30 @@ std::wstring clipboardText() {
     return result;
 }
 
+uint16_t shortcutFor(WPARAM virtualKey) {
+    switch (virtualKey) {
+        case VK_SPACE: return key::PlayPause;
+        case VK_UP: return key::VolumeUp;
+        case VK_DOWN: return key::VolumeDown;
+        case 'M': return key::Mute;
+        case 'F': return key::Search;
+        default: return 0;
+    }
+}
+
+// A remote key ends the typing. Some also leave the TV's text box behind.
+void endTyping(uint16_t code) {
+    app.composing = false;
+    if (code == key::Ok || code == key::Back || code == key::Home || code == key::Search) app.typed.clear();
+}
+
 // Text for the TV is sent as it is typed; the box only echoes it.
 void typeToTv(wchar_t c) {
+    // With nothing typed, Backspace would mean Back to some TV apps and Space would pause the video.
+    if (app.typed.empty() && (c == L'\b' || c == L' ')) return;
     if (c == L'\b') {
-        if (!app.typed.empty()) app.typed.pop_back();
+        app.typed.pop_back();
         app.link->key(proto::KeyPress, key::Delete);
-    } else if (c == L'\r') {
-        app.link->key(proto::KeyPress, key::Enter);
-        app.typed.clear();
     } else if (c == 22) {  // Ctrl+V
         std::wstring pasted = clipboardText();
         app.typed += pasted;
@@ -164,6 +174,7 @@ void typeToTv(wchar_t c) {
             return;
         }
         std::wstring character = IS_LOW_SURROGATE(c) ? std::wstring{highSurrogate, c} : std::wstring(1, c);
+        app.composing = true;
         app.typed += character;
         app.link->text(toUtf8(character));
     }
@@ -231,6 +242,7 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
                 app.logo = app.canvas.loadIcon(static_cast<HICON>(
                     LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1), IMAGE_ICON, 128, 128, LR_SHARED)));
             }
+            if (!app.wordmark) app.wordmark = app.canvas.loadMemory(resource(106));
             paintWindow(app);
             EndPaint(window, &ps);
             return 0;
@@ -264,7 +276,10 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
             SetCapture(window);
             // Remote keys follow the mouse button, so holding one repeats on the TV.
             if (const Hit* hit = hitAt(x, y)) {
-                if (hit->key) app.link->key(proto::KeyDown, hit->key);
+                if (hit->key) {
+                    endTyping(hit->key);
+                    app.link->key(proto::KeyDown, hit->key);
+                }
             }
             redraw();
             return 0;
@@ -306,22 +321,30 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
                 redraw();
                 return 0;
             }
-            if (app.field != Field::None) {
+            if (app.field == Field::Address || app.field == Field::Url) {
                 if (wParam == VK_ESCAPE) {
                     app.field = Field::None;
-                    app.typed.clear();
                     redraw();
                 }
                 return 0;
             }
             if (GetKeyState(VK_CONTROL) < 0) {
                 if (wParam >= '1' && wParam <= '4') showPage(app, static_cast<Page>(wParam - '1'));
+                if (uint16_t shortcut = shortcutFor(wParam)) {
+                    endTyping(shortcut);
+                    app.link->key(proto::KeyPress, shortcut);
+                    pictureSoon();
+                }
                 return 0;
             }
             uint16_t code = keyFor(wParam);
+            if (code == key::Ok && app.composing) code = key::Enter;
             if (code && wParam < 256 && !(lParam & (1 << 30))) {
+                if (code == key::Enter) app.typed.clear();
+                endTyping(code);
                 heldKeys[wParam] = code;
                 app.link->key(proto::KeyDown, code);
+                redraw();
             }
             return 0;
         }
@@ -332,20 +355,27 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
                 pictureSoon();
             }
             return 0;
-        case WM_CHAR:
+        case WM_CHAR: {
+            wchar_t c = static_cast<wchar_t>(wParam);
             if (app.link->state() == Link::State::Pairing) {
-                typeCode(static_cast<wchar_t>(wParam));
+                typeCode(c);
                 redraw();
                 return 0;
             }
-            if (app.field == Field::TvText) {
-                typeToTv(static_cast<wchar_t>(wParam));
+            // Ctrl shortcuts also arrive here as control characters. Alt Gr is Ctrl with Alt, and types.
+            if (GetKeyState(VK_CONTROL) < 0 && GetKeyState(VK_MENU) >= 0 && c != 22) return 0;
+            if (app.field == Field::Address) {
+                editAddress(c);
+            } else if (app.field == Field::Url) {
+                editUrl(c);
+            } else if (app.page == Page::Remote && hasRemote(app) && (c >= 32 || c == L'\b' || c == 22)) {
+                app.field = Field::TvText;
+                typeToTv(c);
                 pictureSoon();
             }
-            if (app.field == Field::Address) editAddress(static_cast<wchar_t>(wParam));
-            if (app.field == Field::Url) editUrl(static_cast<wchar_t>(wParam));
             redraw();
             return 0;
+        }
         case WM_KILLFOCUS:
             releaseKeys();
             return 0;

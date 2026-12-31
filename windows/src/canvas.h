@@ -24,7 +24,7 @@ constexpr uint32_t Good = 0x7cc68d;
 constexpr uint32_t Bad = 0xec7a6d;
 }  // namespace color
 
-enum class Font { Wordmark, Title, Heading, Body, Small, Label, Figure, Code, Huge, Count };
+enum class Font { Title, Heading, Body, Small, Label, Figure, Code, Huge, Count };
 enum class Align { Left, Center, Right };
 
 inline D2D1_RECT_F box(float x, float y, float width, float height) {

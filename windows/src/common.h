@@ -26,6 +26,11 @@ struct Tv {
     bool app = false;
 };
 
+// One TV can be reached through its app and through ADB, on different ports.
+inline std::string hostOf(const std::string& address) {
+    return address.substr(0, address.rfind(':'));
+}
+
 void logLine(const char* format, ...);
 std::wstring exeDir();
 uint64_t nowUs();

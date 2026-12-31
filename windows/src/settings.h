@@ -22,9 +22,10 @@ struct Settings {
     int lastUpdateCheck = 0;  // days since 1601
 
     Tv tv() const { return tvs.empty() ? Tv{} : tvs[current]; }
-    // Adds the TV, or updates the saved one with the same id or address, and selects it.
+    // Adds the TV, or updates the saved one with the same id or host, and selects it.
     void choose(const Tv& tv);
     void forget(int index);
     void load();
+    void mergeSameTv();
     void save() const;
 };

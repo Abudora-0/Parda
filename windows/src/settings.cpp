@@ -32,7 +32,8 @@ void writeNumber(const wchar_t* name, int value) {
 
 void Settings::choose(const Tv& tv) {
     for (size_t i = 0; i < tvs.size(); i++) {
-        if ((!tv.id.empty() && tvs[i].id == tv.id) || (tvs[i].app == tv.app && tvs[i].address == tv.address)) {
+        // One entry for each TV: picking its other route replaces the saved one.
+        if ((!tv.id.empty() && tvs[i].id == tv.id) || hostOf(tvs[i].address) == hostOf(tv.address)) {
             std::wstring name = tv.name.empty() ? tvs[i].name : tv.name;
             tvs[i] = tv;
             tvs[i].name = name;
@@ -51,6 +52,30 @@ void Settings::forget(int index) {
     if (current > index || current >= static_cast<int>(tvs.size())) current = current > 0 ? current - 1 : 0;
 }
 
+// Older versions could save one TV twice. Its debugging entry does more, so that one stays,
+// under the name the Parda app gave.
+void Settings::mergeSameTv() {
+    std::vector<Tv> merged;
+    int chosen = 0;
+    for (int i = 0; i < static_cast<int>(tvs.size()); i++) {
+        const Tv& tv = tvs[i];
+        size_t at = 0;
+        while (at < merged.size() && hostOf(merged[at].address) != hostOf(tv.address)) at++;
+        if (at == merged.size()) {
+            merged.push_back(tv);
+        } else if (merged[at].app && !tv.app) {
+            std::wstring name = merged[at].name;
+            merged[at] = tv;
+            if (!name.empty()) merged[at].name = name;
+        } else if (tv.app && !tv.name.empty()) {
+            merged[at].name = tv.name;
+        }
+        if (i == current) chosen = static_cast<int>(at);
+    }
+    tvs = merged;
+    current = chosen;
+}
+
 void Settings::load() {
     tvs.clear();
     for (int i = 0; i < MaxTvs; i++) {
@@ -65,6 +90,7 @@ void Settings::load() {
 
     current = readNumber(L"current", 0);
     if (current < 0 || current >= static_cast<int>(tvs.size())) current = 0;
+    mergeSameTv();
     clientKey = toUtf8(read(L"parda", L"clientKey"));
     if (clientKey.size() != 32) clientKey = randomHex(16);
     adb = read(L"parda", L"adb");

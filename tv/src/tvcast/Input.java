@@ -21,12 +21,30 @@ final class Input {
     private final Object manager;
     private final Method inject;
     private final Map<Integer, Long> held = new HashMap<Integer, Long>();
+    private final StringBuilder typed = new StringBuilder();  // what is in the TV's text box
+    private boolean searched;
     private long lastAwake;
 
     Input() throws Exception {
         Class<?> type = Class.forName("android.hardware.input.InputManager");
         manager = type.getMethod("getInstance").invoke(null);
         inject = type.getMethod("injectInputEvent", InputEvent.class, int.class);
+    }
+
+    // A key from the client. Enter after typing on YouTube opens the results instead, because
+    // YouTube keeps its highlight on the mic and Enter there would start voice search.
+    void remoteKey(int action, int code) throws Exception {
+        if (code == KeyEvent.KEYCODE_ENTER) {
+            if (action != KeyEvent.ACTION_UP) searched = Apps.searchYouTube(typed.toString().trim());
+            typed.setLength(0);
+            if (searched) return;
+        } else if (code == KeyEvent.KEYCODE_DEL) {
+            if (typed.length() > 0) typed.setLength(typed.offsetByCodePoints(typed.length(), -1));
+        } else if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_BACK
+                || code == KeyEvent.KEYCODE_HOME || code == KeyEvent.KEYCODE_SEARCH) {
+            typed.setLength(0);
+        }
+        key(action, code);
     }
 
     synchronized void key(int action, int code) throws Exception {
@@ -58,6 +76,7 @@ final class Input {
     }
 
     void text(String text) throws Exception {
+        typed.append(text);
         KeyEvent[] events = KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD)
                 .getEvents(text.toCharArray());
         if (events == null) {

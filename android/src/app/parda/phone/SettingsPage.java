@@ -121,8 +121,11 @@ final class SettingsPage extends Ui.Page {
         about.addView(logo, new LinearLayout.LayoutParams(Theme.dp(activity, 48), Theme.dp(activity, 48)));
         LinearLayout words = Theme.column(activity);
         words.setPadding(Theme.dp(activity, 14), 0, 0, 0);
-        words.addView(Theme.heading(activity, "Parda " + version()));
-        words.addView(Theme.text(activity, "Remote and screen casting for your TV", 12, Theme.MUTED));
+        ImageView name = new ImageView(activity);
+        name.setImageResource(R.drawable.wordmark);
+        name.setContentDescription("Parda");
+        words.addView(name, new LinearLayout.LayoutParams(Theme.dp(activity, 84), Theme.dp(activity, 32)));
+        words.addView(Theme.text(activity, "Version " + version() + ", remote and screen casting", 12, Theme.MUTED));
         about.addView(words);
         body.addView(about, Theme.below(body, 32));
     }
@@ -265,7 +268,8 @@ final class SettingsPage extends Ui.Page {
         // Rows are only rebuilt when they would look different.
         StringBuilder signature = new StringBuilder();
         for (Tv tv : app.store.tvs) signature.append(tv.name).append(tv.address()).append(tv == current);
-        for (Tv tv : results) signature.append(tv.address()).append(tv.kind);
+        List<Tv> listed = onePerTv(results);
+        for (Tv tv : listed) signature.append(tv.name).append(tv.address()).append(tv.kind);
         signature.append(searching);
         if (signature.toString().equals(shown)) return;
         shown = signature.toString();
@@ -275,7 +279,7 @@ final class SettingsPage extends Ui.Page {
         if (app.store.tvs.isEmpty()) saved.addView(Theme.text(activity, "No TV yet.", 14, Theme.MUTED));
 
         found.removeAllViews();
-        for (Tv tv : results) {
+        for (Tv tv : listed) {
             if (!app.store.knows(tv)) found.addView(foundRow(tv), Theme.below(found, 8));
         }
         if (searched && searching == 0 && results.isEmpty()) {
@@ -284,6 +288,20 @@ final class SettingsPage extends Ui.Page {
         } else if (searched && searching == 0 && found.getChildCount() == 0) {
             found.addView(Theme.text(activity, "No other TVs found.", 13, Theme.MUTED));
         }
+    }
+
+    // A TV with both is listed once, by its app's name but reached through debugging.
+    private static List<Tv> onePerTv(List<Tv> results) {
+        List<Tv> listed = new ArrayList<Tv>(results);
+        for (Tv parda : results) {
+            if (parda.kind != Tv.APP) continue;
+            for (Tv adb : results) {
+                if (adb.kind != Tv.ADB || !adb.host.equals(parda.host)) continue;
+                adb.name = parda.name;
+                listed.remove(parda);
+            }
+        }
+        return listed;
     }
 
     private LinearLayout row(Tv tv, boolean current) {

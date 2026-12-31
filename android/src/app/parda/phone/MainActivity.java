@@ -166,6 +166,7 @@ public final class MainActivity extends Activity implements Controls.Keys {
 
     @Override
     public void down(int code) {
+        if (code == Key.OK || code == Key.BACK || code == Key.HOME) ((RemotePage) pages[REMOTE]).forgetTyped();
         if (app.link.tv() == null) {
             toast("Add a TV first");
             show(SETTINGS);
