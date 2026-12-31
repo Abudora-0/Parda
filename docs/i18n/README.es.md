@@ -48,7 +48,7 @@ Parda pone la pantalla y el sonido del portátil en el televisor, y te da el man
 
 Descarga y ejecuta [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe). El portátil y el televisor deben estar en la misma red Wi-Fi. Instala [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) en el televisor o activa la depuración ADB. El instalador no está firmado: si Windows avisa, elige **More info** y después **Run anyway**.
 
-También hay una app para teléfonos Android: [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) (la captura de pantalla y el sonido aún no se han probado en un teléfono real). Con la app del televisor abierta, otras apps con DLNA pueden enviarle vídeos, fotos y música.
+También hay una app para teléfonos Android: [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) (el envío de pantalla se ha probado en un teléfono real; el sonido aún no). Con la app del televisor abierta, otras apps con DLNA pueden enviarle vídeos, fotos y música.
 
 ## Más
 

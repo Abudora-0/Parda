@@ -52,7 +52,7 @@ Open `pardacast.vercel.app/tv` in a browser on the TV and install the file it do
 
 ### On a phone
 
-Open `pardacast.vercel.app/phone` on the phone and install the file. The phone app has the same remote, casting and apps pages as the laptop. Screen capture and phone sound have not been tried on a real phone yet. Its [notes](android/README.md) say what was tested.
+Open `pardacast.vercel.app/phone` on the phone and install the file. The phone app has the same remote, casting and apps pages as the laptop. Screen casting works on the one real phone it has been tried on; phone sound has not been checked there. Its [notes](android/README.md) say what was tested.
 
 ### Connecting
 

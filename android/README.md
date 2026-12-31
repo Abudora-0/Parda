@@ -66,10 +66,14 @@ The casting figures are from a test build that drew its own moving picture in pl
 on a TV with only a software encoder: 24 fps at 1280x720, Baseline profile, no B-frames. Frame rate
 and delay on a phone with a hardware encoder have not been measured.
 
+## Tried on a phone
+
+Screen casting works on one real phone.
+
 ## Not yet tried on a phone
 
-Screen capture, phone sound, and finding a TV app from a separate device. The test TV cannot show
-Android's screen capture prompt and runs Android 9, so those need a real phone.
+Phone sound, and finding a TV app from a separate device. The test TV cannot show
+Android's screen capture prompt and runs Android 9, so these need a real phone.
 
 ## Files
 

@@ -48,7 +48,7 @@ Parda 把笔记本的画面和声音送到电视上，同时让你在笔记本�
 
 下载并运行 [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe)。笔记本和电视要在同一个 Wi-Fi 下。在电视上安装 [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk)，或开启 ADB 调试。安装程序没有签名，如果 Windows 提示风险，请选择 **More info**，再选 **Run anyway**。
 
-另有 Android 手机版：[parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk)（屏幕投射和声音尚未在真机上测试）。电视应用打开时，支持 DLNA 的其他应用也可以向电视发送视频、照片和音乐。
+另有 Android 手机版：[parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk)（屏幕投射已在一部真机上测试，声音尚未测试）。电视应用打开时，支持 DLNA 的其他应用也可以向电视发送视频、照片和音乐。
 
 ## 更多
 
