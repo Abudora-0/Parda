@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.parda.tv"
-    android:versionCode="2"
-    android:versionName="1.1">
+    android:versionCode="3"
+    android:versionName="1.2">
 
     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28" />
 
@@ -18,7 +18,8 @@
         android:banner="@drawable/banner"
         android:icon="@drawable/icon"
         android:label="Parda"
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:usesCleartextTraffic="true">
         <activity
             android:name="tvcast.TvActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout"

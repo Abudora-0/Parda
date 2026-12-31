@@ -50,6 +50,8 @@
 
 نزّل [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) وشغّله. يجب أن يكون الحاسوب والتلفاز على شبكة Wi-Fi نفسها. ثبّت [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) على التلفاز أو فعّل تصحيح أخطاء ADB. المثبّت غير موقّع، فإذا حذرك Windows اختر **More info** ثم **Run anyway**.
 
+‏يوجد أيضاً تطبيق لهواتف Android: [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) (لم يُختبر بث الشاشة والصوت على هاتف حقيقي بعد). وعندما يكون تطبيق التلفاز مفتوحاً، تستطيع التطبيقات التي تدعم DLNA إرسال الفيديو والصور والموسيقى إليه.
+
 ## المزيد
 
 - هذه ترجمة مختصرة. التفاصيل الكاملة في [ملف README بالإنجليزية](../../README.md).

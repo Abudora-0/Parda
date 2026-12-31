@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parda: cast your laptop to your TV</title>
-  <meta name="description" content="Parda puts your Windows screen and sound on an Android TV and turns the laptop into its remote. Free, no ads, no account.">
+  <meta name="description" content="Parda puts your laptop or phone screen on an Android TV and turns it into the remote. Free, no ads, no account.">
   <meta property="og:title" content="Parda">
   <meta property="og:description" content="Cast your laptop to your TV, and control the TV from your laptop.">
   <meta property="og:image" content="https://parda-black.vercel.app/img/remote.jpg">
@@ -29,12 +29,13 @@
       <div class="valance" aria-hidden="true"></div>
 
       <h1>Cast your laptop to your TV. Run the TV from your laptop.</h1>
-      <p class="lead">Parda puts your Windows screen and sound on an Android TV, and turns the laptop into its remote and keyboard. It is free, with no ads and no account.</p>
+      <p class="lead">Parda puts your Windows screen and sound on an Android TV, and turns the laptop into its remote and keyboard. There is an Android phone app too. It is free, with no ads and no account.</p>
       <p class="actions">
         <a class="button" href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">Download for Windows</a>
-        <a class="button quiet" href="https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk">TV app (APK)</a>
+        <a class="button quiet" href="https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk">TV app</a>
+        <a class="button quiet" href="https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk">Phone app</a>
       </p>
-      <p class="size">The installer is 9 MB. The TV app is 29 KB.</p>
+      <p class="size">The installer is 9 MB, the TV app 45 KB and the phone app 91 KB. On a TV or phone, type parda-black.vercel.app/tv or /phone.</p>
       <img class="shot" src="img/remote.jpg" width="1300" height="800" alt="Parda on a laptop: an on-screen remote beside a live picture of what the TV is showing">
     </section>
 
@@ -74,6 +75,12 @@
       <img class="shot" src="img/code.jpg" width="1280" height="720" alt="The TV asking to allow a device, with a four digit code">
     </section>
 
+    <section class="others">
+      <h2>Guests can send things too</h2>
+      <p>With Parda open on the TV, apps that cast to DLNA devices can play videos, photos and music on it, with nothing of ours installed. On TVs that have their own screen mirroring app, pressing OK in Parda opens it for Win+K and the phone's screen cast button.</p>
+      <p>The Chromecast button in apps such as YouTube will not list Parda. Google only allows that on certified devices.</p>
+    </section>
+
     <section class="how" id="how">
       <h2>How it works</h2>
       <img src="how-it-works.svg" width="960" height="400" alt="The laptop captures, encodes and sends each frame over Wi-Fi; the TV decodes it and reports when it has been shown">
@@ -92,7 +99,8 @@
     <section class="before" id="before">
       <h2>Before you download</h2>
       <ul>
-        <li>You need Windows 10 or 11, and an Android TV on the same Wi-Fi.</li>
+        <li>You need an Android TV, and Windows 10 or 11 or an Android 8 phone on the same Wi-Fi.</li>
+        <li>The phone app's screen casting and sound have not been tried on a real phone yet.</li>
         <li>It has been tested on one TV so far: a HiSilicon set on Android 9. Yours may behave differently.</li>
         <li>Protected video, such as Netflix playing on the laptop, can show as black on the TV.</li>
         <li>The installer is not signed, so Windows may say it protected your PC. Choose More info, then Run anyway.</li>

@@ -48,6 +48,8 @@ Parda coloca a tela e o som do notebook na TV e traz o controle remoto e o tecla
 
 Baixe e execute o [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe). O notebook e a TV precisam estar no mesmo Wi-Fi. Instale o [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) na TV ou ative a depuração ADB. O instalador não é assinado: se o Windows avisar, escolha **More info** e depois **Run anyway**.
 
+Há também um app para celular Android: [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) (a captura de tela e o som ainda não foram testados em um celular real). Com o app da TV aberto, outros apps com DLNA podem enviar vídeos, fotos e músicas para ela.
+
 ## Mais
 
 - Esta é uma tradução resumida. Todos os detalhes estão no [README em inglês](../../README.md).

@@ -48,6 +48,8 @@ Parda लैपटॉप की स्क्रीन और आवाज़ TV 
 
 [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) डाउनलोड करके चलाएँ। लैपटॉप और TV एक ही Wi-Fi पर हों। TV पर [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) इंस्टॉल करें या ADB debugging चालू करें। इंस्टॉलर पर डिजिटल हस्ताक्षर नहीं हैं, इसलिए Windows चेतावनी दे तो **More info** और फिर **Run anyway** चुनें।
 
+Android फ़ोन के लिए [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) भी है (स्क्रीन कास्ट और आवाज़ अभी असली फ़ोन पर आज़माई नहीं गई)। TV ऐप खुली हो तो DLNA वाली दूसरी ऐप्स भी वीडियो, फ़ोटो और गाने TV पर भेज सकती हैं।
+
 ## और जानकारी
 
 - यह छोटा अनुवाद है। पूरी जानकारी [अंग्रेज़ी README](../../README.md) में है।

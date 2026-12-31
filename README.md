@@ -4,7 +4,7 @@
 
 # Parda
 
-Cast your Windows laptop to an Android TV, and run the TV from the laptop.
+Cast your Windows laptop or Android phone to an Android TV, and run the TV from there.
 
 [Website](https://parda-black.vercel.app) · [Download](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) · [Protocol](docs/protocol.md)
 
@@ -21,7 +21,7 @@ English · [اردو](docs/i18n/README.ur.md) · [हिन्दी](docs/i18n/
 
 </div>
 
-Parda means curtain. It puts your laptop's screen and sound on the TV, and gives you the TV's remote and keyboard on the laptop. There are no ads and no account, and it was written for a TV with very little memory, so nothing stays running there when you are not using it.
+Parda means curtain. It puts your laptop's or phone's screen and sound on the TV, and gives you the TV's remote and keyboard. There are no ads and no account, and it was written for a TV with very little memory, so nothing stays running there when you are not using it.
 
 ## What it does
 
@@ -34,9 +34,27 @@ Parda means curtain. It puts your laptop's screen and sound on the TV, and gives
 
 ## Download
 
+| For | File | Size |
+|---|---|---|
+| Windows 10 or 11 | [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) | 9 MB |
+| Android TV | [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) | 45 KB |
+| Android phone, 8 or newer | [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) | 91 KB |
+
+### On a laptop
+
 Get [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) and run it. It installs for your user only, so it needs no administrator rights, and it can be removed from Settings > Apps. The installer is not signed, so Windows may say it protected your PC. Choose More info, then Run anyway.
 
-Then pick how your TV connects. The laptop and the TV need to be on the same Wi-Fi.
+### On the TV
+
+Open `parda-black.vercel.app/tv` in a browser on the TV and install the file it downloads, or copy the APK over on a USB stick. Android asks you to allow installs from that browser or file manager.
+
+### On a phone
+
+Open `parda-black.vercel.app/phone` on the phone and install the file. The phone app has the same remote, casting and apps pages as the laptop. Screen capture and phone sound have not been tried on a real phone yet. Its [notes](android/README.md) say what was tested.
+
+### Connecting
+
+Pick how your TV connects. Everything needs to be on the same Wi-Fi.
 
 | | Parda TV app | ADB debugging |
 |---|---|---|
@@ -48,9 +66,14 @@ Then pick how your TV connects. The laptop and the TV need to be on the same Wi-
 
 With ADB debugging on, the "Put Parda on TV" button in Settings installs the TV app for you. The first time a laptop connects to the TV app, the TV shows a four digit code to type on the laptop.
 
-## Android phone app
+## Casting from devices without Parda
 
-[android/](android/) holds a phone version with the same remote, casting and apps pages. It builds and has been run on the TV as a stand-in device, but screen capture and sound have not been tried on a real phone, so there is no download for it yet. Its [notes](android/README.md) say what was tested.
+With the TV app open, other people on your Wi-Fi can send things to the TV without installing anything of ours:
+
+- Videos, photos and music, from apps that can send to a DLNA device (BubbleUPnP and Web Video Caster are two). The TV shows up as "Parda" followed by its name.
+- The whole screen, on TVs that ship their own screen mirroring app: press OK on Parda's waiting screen and Parda opens it. Then use Win+K on Windows or the screen cast button on the phone. The TV may leave the Wi-Fi while that app is open.
+
+Parda cannot put itself behind the built-in screen cast button. Android keeps Miracast receiving for system apps, and Google only gives Chromecast certificates to its partners, so the Cast button in apps such as YouTube will not list it. Anyone on the Wi-Fi can send to the TV over DLNA while Parda is open, with no code asked.
 
 ## How it works
 
@@ -72,11 +95,13 @@ Taken on one laptop (i5-8265U) and one TV (HiSilicon, Android 9) over Wi-Fi. Unl
 | Laptop CPU | about 2% while casting, 0.3% with the Remote page open, 0.01% on other pages |
 | Laptop memory | about 50 MB idle, 120 MB while casting |
 | TV helper | about 50 MB while connected, gone when you disconnect |
-| Sizes | installer 9 MB (most of it is adb), TV app 29 KB, helper 12 KB |
+| Sizes | installer 9 MB (most of it is adb), TV app 45 KB, phone app 91 KB, helper 12 KB |
 
 ## Status
 
 Tested on one TV, a HiSilicon set on Android 9, from a Windows 11 laptop. Checked there with 1.1: the remote, the app list, screenshots, installing the TV app, pairing with it, and playing a test clip on it. Screen casting with 1.1 was checked over ADB in a short run: about 60 fps with a median delay of 23 to 27 ms, and Stop casting ended it. Sound was not checked in that run.
+
+With the 1.2 TV app: videos (with pause, seek and stop), photos and songs sent over DLNA by a test script, volume, and Back on the TV remote. OK opened the TV's own mirroring app and Windows then listed it as a wireless display. No mirroring session was started, no other DLNA app was tried, and Windows' "Cast to device" did not list Parda on a network set to Public.
 
 Not tested: other TVs, choosing a second monitor, casting for hours, lip sync, a TV restart while Parda is open, and the update from one release to the next.
 
@@ -85,7 +110,7 @@ Known limits:
 - Protected video such as Netflix can show as black.
 - Sound keeps playing on the laptop too.
 - Windows does not let the screen be captured during a UAC prompt or on the lock screen.
-- Parda is not listed under Win+K. Start casting from the app.
+- Parda itself is not listed under Win+K. Start casting from the app, or use the TV's own mirroring app as above.
 
 ## Build
 

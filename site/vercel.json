@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/windows", "destination": "https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe", "permanent": false },
+    { "source": "/tv", "destination": "https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk", "permanent": false },
+    { "source": "/phone", "destination": "https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk", "permanent": false }
+  ]
 }

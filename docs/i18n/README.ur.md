@@ -50,6 +50,8 @@
 
 ‏[PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) ڈاؤن لوڈ کر کے چلائیں۔ لیپ ٹاپ اور TV ایک ہی Wi-Fi پر ہوں۔ TV پر [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) انسٹال کریں یا ADB debugging آن کریں۔ انسٹالر پر ڈیجیٹل دستخط نہیں ہیں، اس لیے Windows خبردار کرے تو **More info** اور پھر **Run anyway** چنیں۔
 
+‏اینڈرائڈ فون کے لیے [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) بھی ہے (اسکرین کاسٹ اور آواز ابھی اصلی فون پر آزمائی نہیں گئی)۔ TV ایپ کھلی ہو تو DLNA والی دوسری ایپس بھی ویڈیو، تصاویر اور گانے TV پر بھیج سکتی ہیں۔
+
 ## مزید
 
 - یہ مختصر ترجمہ ہے۔ مکمل تفصیل [انگریزی README](../../README.md) میں ہے۔

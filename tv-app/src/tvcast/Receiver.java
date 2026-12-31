@@ -65,7 +65,7 @@ final class Receiver {
         return name != null && name.length() > 0 ? name : Build.MODEL;
     }
 
-    private String id() {
+    String id() {
         String id = store.getString("id", null);
         if (id == null) {
             id = String.format(Locale.US, "%016x", random.nextLong());

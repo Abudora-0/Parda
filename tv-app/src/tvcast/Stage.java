@@ -30,6 +30,8 @@ final class Stage extends View {
     private String heading = "";
     private String detail = "";
     private String code;
+    private String[] ways;
+    private boolean mirroring;
     private long openedAt;
 
     Stage(Context context) {
@@ -40,9 +42,17 @@ final class Stage extends View {
         this.heading = heading;
         this.detail = detail;
         this.code = code;
+        ways = null;
         openedAt = 0;
         setVisibility(VISIBLE);
         invalidate();
+    }
+
+    /** The idle screen: how to send something here. */
+    void waiting(String[] ways, boolean mirroring) {
+        show("Ready to cast", "", null);
+        this.ways = ways;
+        this.mirroring = mirroring;
     }
 
     void open() {
@@ -77,10 +87,18 @@ final class Stage extends View {
         mark(canvas, half - unit * 1.6f, unit * 4.2f, unit * 3.2f);
         text(canvas, "Parda", half, unit * 9.4f, unit * 1.7f, IVORY, condensed);
         text(canvas, heading, half, unit * 11.4f, unit * 1.0f, MARIGOLD, condensed);
-        if (code == null) {
+        if (ways != null) {
+            for (int i = 0; i < ways.length; i++) {
+                text(canvas, ways[i], half, unit * (12.9f + i * 1.1f), unit * 0.62f, MUTED, regular);
+            }
+            if (mirroring) {
+                paint.setColor(MARIGOLD);
+                canvas.drawRoundRect(new RectF(half - unit * 6, unit * 15.2f, half + unit * 6, unit * 16.4f),
+                        unit * 0.6f, unit * 0.6f, paint);
+                text(canvas, "Press OK for screen mirroring", half, unit * 16.03f, unit * 0.68f, INK, condensed);
+            }
+        } else if (code == null) {
             text(canvas, detail, half, unit * 13.6f, unit * 0.72f, MUTED, regular);
-            text(canvas, "Open Parda on your laptop or phone and pick this TV", half, unit * 15.2f,
-                    unit * 0.62f, MUTED, regular);
         } else {
             text(canvas, code, half, unit * 14.4f, unit * 2.6f, IVORY, condensed);
             text(canvas, "Type this code on the device you are connecting", half, unit * 16,

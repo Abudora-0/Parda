@@ -87,7 +87,7 @@ h3 { font-size: 1.35rem; margin-bottom: .5rem; }
 .shot { border-radius: 14px; border: 1px solid #452c37; box-shadow: 0 30px 70px rgba(0, 0, 0, .55); }
 .stage .shot { width: min(100%, 940px); margin-top: 3.5rem; }
 
-.feature, .how, .before { max-width: 1120px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.25rem 0; }
+.feature, .others, .how, .before { max-width: 1120px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.25rem 0; }
 .feature { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .feature p { color: var(--muted); margin-top: .8rem; }
 .feature.flip > div { order: 2; }
@@ -107,6 +107,8 @@ kbd {
 .how > img { width: 100%; border: 1px solid #452c37; border-radius: 20px; }
 .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.2rem; }
 .routes p { color: var(--muted); }
+
+.others p { color: var(--muted); margin-top: .8rem; max-width: 68ch; }
 
 .before { padding-bottom: 5rem; }
 .before ul { padding-left: 1.2rem; max-width: 68ch; }

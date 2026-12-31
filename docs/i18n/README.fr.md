@@ -48,6 +48,8 @@ Parda affiche l'écran et le son du portable sur le téléviseur, et vous donne 
 
 Téléchargez et lancez [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe). Le portable et le téléviseur doivent être sur le même Wi-Fi. Installez [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) sur le téléviseur ou activez le débogage ADB. L'installeur n'est pas signé : si Windows vous avertit, choisissez **More info** puis **Run anyway**.
 
+Il existe aussi une application pour téléphone Android : [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) (la capture d'écran et le son n'ont pas encore été essayés sur un vrai téléphone). Quand l'application du téléviseur est ouverte, d'autres applications DLNA peuvent y envoyer vidéos, photos et musique.
+
 ## En savoir plus
 
 - Ceci est une traduction abrégée. Tous les détails sont dans le [README en anglais](../../README.md).
