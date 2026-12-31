@@ -2,6 +2,12 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "parda-black.vercel.app" }],
+      "destination": "https://pardacast.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "parda-black.vercel.app" }],
       "destination": "https://pardacast.vercel.app/:path*",
