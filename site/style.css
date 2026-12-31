@@ -110,6 +110,16 @@ kbd {
 
 .others p { color: var(--muted); margin-top: .8rem; max-width: 68ch; }
 
+.guide { max-width: 44rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 5rem; }
+.guide h1 { margin-bottom: 1rem; }
+.guide h2 { margin-top: 3.5rem; }
+.guide h3 { margin-top: 2rem; }
+.guide p { color: var(--muted); margin-top: .6rem; }
+.guide ol { padding-left: 1.4rem; margin-top: .6rem; }
+.guide li { margin-bottom: .55rem; }
+.guide li::marker { color: var(--marigold); font-family: var(--display); font-weight: 700; }
+.guide .shot { margin-top: 1.2rem; }
+
 .before { padding-bottom: 5rem; }
 .before ul { padding-left: 1.2rem; max-width: 68ch; }
 .before li { margin-bottom: .6rem; }

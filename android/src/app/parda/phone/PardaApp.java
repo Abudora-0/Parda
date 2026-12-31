@@ -37,7 +37,7 @@ public final class PardaApp extends Application {
     public void onCreate() {
         super.onCreate();
         store = new Store(this);
-        link = new Link(helper(), new File(getFilesDir(), "adbkey"), new File(getCacheDir(), "icons"),
+        link = new Link(asset("parda.jar"), new File(getFilesDir(), "adbkey"), new File(getCacheDir(), "icons"),
                 store.clientId(), Build.MODEL, new Link.Listener() {
                     @Override
                     public void linkChanged() {
@@ -58,15 +58,15 @@ public final class PardaApp extends Application {
         main.post(changed);
     }
 
-    private byte[] helper() {
-        try (InputStream in = getAssets().open("parda.jar")) {
+    byte[] asset(String name) {
+        try (InputStream in = getAssets().open(name)) {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
             for (int count; (count = in.read(buffer)) > 0; ) bytes.write(buffer, 0, count);
             return bytes.toByteArray();
         } catch (IOException e) {
-            // Only possible with a broken build; ADB TVs then report a failed connection.
-            Log.e("parda", "parda.jar is missing", e);
+            // Only possible with a broken build; what needs the file then fails on the TV.
+            Log.e("parda", name + " is missing", e);
             return new byte[0];
         }
     }

@@ -14,4 +14,4 @@ bool runSetup(const std::wstring& commandLine);
 // Sent to a running Parda to make it quit, tray and all.
 constexpr UINT QuitRequest = WM_APP + 6;
 constexpr wchar_t AppName[] = L"Parda";
-constexpr wchar_t AppVersion[] = L"1.2";
+constexpr wchar_t AppVersion[] = L"1.3";

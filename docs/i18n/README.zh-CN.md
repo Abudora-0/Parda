@@ -7,7 +7,7 @@
 <p align="center">把 Windows 笔记本投屏到 Android 电视，并在笔记本上控制电视。</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">网站</a> |
+  <a href="https://pardacast.vercel.app">网站</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">下载</a>
 </p>
 

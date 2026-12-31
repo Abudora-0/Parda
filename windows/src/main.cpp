@@ -25,7 +25,7 @@ constexpr UINT TaskDone = WM_APP + 7;
 constexpr UINT UpdateChecked = WM_APP + 8;
 constexpr int CastHotkey = 1;
 enum Timer : UINT_PTR { StatusTimer = 1, CurtainTimer, ToastTimer, PictureTimer };
-constexpr wchar_t Website[] = L"https://parda-black.vercel.app";
+constexpr wchar_t Website[] = L"https://pardacast.vercel.app";
 
 App app;
 uint16_t heldKeys[256] = {};
@@ -753,6 +753,11 @@ void openLog() {
 
 void openWebsite() {
     ShellExecuteW(nullptr, L"open", Website, nullptr, nullptr, SW_SHOWNORMAL);
+}
+
+void openSetupGuide() {
+    std::wstring page = std::wstring(Website) + L"/setup";
+    ShellExecuteW(nullptr, L"open", page.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
 void minimizeWindow(App& a) {

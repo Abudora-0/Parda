@@ -7,7 +7,7 @@
 <p align="center">Envía la pantalla de un portátil con Windows a un Android TV y controla el televisor desde el portátil.</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">Sitio web</a> |
+  <a href="https://pardacast.vercel.app">Sitio web</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">Descargar</a>
 </p>
 

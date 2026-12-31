@@ -93,6 +93,12 @@ final class Adb implements Closeable {
             }
         }
 
+        /** Everything the service prints until it ends. */
+        String readAll() throws IOException {
+            while (!closed) receive();
+            return new String(received.toByteArray(), Protocol.UTF8);
+        }
+
         private void receive() throws IOException {
             Packet packet = readPacket();
             if (packet.arg1 != local) return;
@@ -197,7 +203,7 @@ final class Adb implements Closeable {
 
         byte[] status = new byte[8];
         sync.readFully(status);
-        if (status[0] != 'O') throw new IOException("could not copy the helper to the TV");
+        if (status[0] != 'O') throw new IOException("could not copy the file to the TV");
         sync.write(new byte[] {'Q', 'U', 'I', 'T', 0, 0, 0, 0});
     }
 

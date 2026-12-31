@@ -6,7 +6,7 @@
 
 Cast your Windows laptop or Android phone to an Android TV, and run the TV from there.
 
-[Website](https://parda-black.vercel.app) · [Download](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) · [Protocol](docs/protocol.md)
+[Website](https://pardacast.vercel.app) · [Download](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) · [Protocol](docs/protocol.md)
 
 English · [اردو](docs/i18n/README.ur.md) · [हिन्दी](docs/i18n/README.hi.md) · [Español](docs/i18n/README.es.md) · [简体中文](docs/i18n/README.zh-CN.md) · [العربية](docs/i18n/README.ar.md) · [Français](docs/i18n/README.fr.md) · [Português](docs/i18n/README.pt-BR.md)
 
@@ -38,7 +38,7 @@ Parda means curtain. It puts your laptop's or phone's screen and sound on the TV
 |---|---|---|
 | Windows 10 or 11 | [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe) | 9 MB |
 | Android TV | [parda-tv.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk) | 45 KB |
-| Android phone, 8 or newer | [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) | 91 KB |
+| Android phone, 8 or newer | [parda-phone.apk](https://github.com/Abudora-0/Parda/releases/latest/download/parda-phone.apk) | 135 KB |
 
 ### On a laptop
 
@@ -46,11 +46,13 @@ Get [PardaSetup.exe](https://github.com/Abudora-0/Parda/releases/latest/download
 
 ### On the TV
 
-Open `parda-black.vercel.app/tv` in a browser on the TV and install the file it downloads, or copy the APK over on a USB stick. Android asks you to allow installs from that browser or file manager.
+The [setup guide](https://pardacast.vercel.app/setup) walks through it. The laptop and phone apps can install the TV app over Wi-Fi with **Put Parda on TV** once ADB debugging is on. Without that:
+
+Open `pardacast.vercel.app/tv` in a browser on the TV and install the file it downloads, or copy the APK over on a USB stick. Android asks you to allow installs from that browser or file manager.
 
 ### On a phone
 
-Open `parda-black.vercel.app/phone` on the phone and install the file. The phone app has the same remote, casting and apps pages as the laptop. Screen capture and phone sound have not been tried on a real phone yet. Its [notes](android/README.md) say what was tested.
+Open `pardacast.vercel.app/phone` on the phone and install the file. The phone app has the same remote, casting and apps pages as the laptop. Screen capture and phone sound have not been tried on a real phone yet. Its [notes](android/README.md) say what was tested.
 
 ### Connecting
 
@@ -95,7 +97,7 @@ Taken on one laptop (i5-8265U) and one TV (HiSilicon, Android 9) over Wi-Fi. Unl
 | Laptop CPU | about 2% while casting, 0.3% with the Remote page open, 0.01% on other pages |
 | Laptop memory | about 50 MB idle, 120 MB while casting |
 | TV helper | about 50 MB while connected, gone when you disconnect |
-| Sizes | installer 9 MB (most of it is adb), TV app 45 KB, phone app 91 KB, helper 12 KB |
+| Sizes | installer 9 MB (most of it is adb), TV app 45 KB, phone app 135 KB, helper 12 KB |
 
 ## Status
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your TV - Parda</title>
+  <meta name="description" content="How to put Parda on an Android TV and connect it to your laptop or phone.">
+  <meta name="theme-color" content="#1c1216">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><img src="img/icon.png" alt="" width="36" height="36">Parda</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="https://github.com/Abudora-0/Parda">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <h1>Set up your TV</h1>
+    <p>Parda runs on TVs and TV boxes with Android 6 or newer. Samsung and LG TVs that use their own systems (Tizen, webOS) cannot run it. Keep the TV on the same Wi-Fi as your laptop or phone.</p>
+
+    <h2>Put Parda on the TV</h2>
+    <p>Pick whichever of these your TV allows. The first also gives you the full remote.</p>
+
+    <h3>From your laptop or phone</h3>
+    <ol>
+      <li>On the TV, open <b>Settings</b>, then <b>About</b> (often under <b>Device Preferences</b>). Press <b>Build</b> or <b>Build number</b> seven times, until the TV says you are a developer.</li>
+      <li>Go back, open <b>Developer options</b> and turn on <b>USB debugging</b>. Some TVs call it ADB or network debugging.</li>
+      <li>In Parda on your laptop or phone, open <b>Settings</b>, press <b>Find TVs</b> and add the entry marked ADB debugging. If nothing shows, type the TV's IP address, which is in its network settings.</li>
+      <li>The TV asks whether to allow debugging. Tick <b>Always allow</b>, then press <b>Allow</b>.</li>
+      <li>Press <b>Put Parda on TV</b>.</li>
+    </ol>
+    <p>Leave debugging on if you want the arrows, OK and Home keys. Casting to the TV app works without it.</p>
+
+    <h3>With a USB stick</h3>
+    <ol>
+      <li>Download <a href="https://github.com/Abudora-0/Parda/releases/latest/download/parda-tv.apk">parda-tv.apk</a> and copy it to a USB stick.</li>
+      <li>Plug the stick into the TV and open the file with the TV's file manager. If there is none, get one from the TV's app store.</li>
+      <li>When Android asks, allow installs from that file manager.</li>
+    </ol>
+
+    <h3>With the TV's browser</h3>
+    <ol>
+      <li>Type <b>pardacast.vercel.app/tv</b> in the browser.</li>
+      <li>Open the downloaded file and allow installs from the browser when Android asks.</li>
+    </ol>
+
+    <h2>Connect</h2>
+    <ol>
+      <li>Open Parda on the TV.</li>
+      <li>In Parda on your laptop or phone, open <b>Settings</b>, press <b>Find TVs</b> and add the entry marked Parda app.</li>
+      <li>Type the four digits the TV shows. You only do this once.</li>
+    </ol>
+    <img class="shot" src="img/code.jpg" width="1280" height="720" alt="The TV asking to allow a device, with a four digit code">
+
+    <h2>Add another TV</h2>
+    <p>Do the same on the next TV. Parda keeps your saved TVs under Settings, and you switch between them there or from the TV name at the top.</p>
+
+    <h2>If it does not work</h2>
+    <h3>The TV is not found</h3>
+    <p>Check that both are on the same Wi-Fi. Guest networks often stop devices from seeing each other. For the TV app, Parda has to be open on the TV. For debugging, you can type the IP address.</p>
+    <h3>Parda says the TV wants wireless debugging pairing</h3>
+    <p>Some newer TVs only offer debugging with a pairing code, which Parda does not support. Use the USB stick or the browser instead.</p>
+    <h3>The TV will not install the file</h3>
+    <p>Check the Android version under Settings, then About. Parda needs Android 6 or newer.</p>
+  </main>
+
+  <footer>
+    <span>Parda, free for noncommercial use.</span>
+    <span><a href="/">Home</a><a href="https://github.com/Abudora-0/Parda/issues">Report a problem</a></span>
+  </footer>
+</body>
+</html>

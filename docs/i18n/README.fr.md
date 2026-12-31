@@ -7,7 +7,7 @@
 <p align="center">Diffusez l'écran d'un portable Windows sur un Android TV et pilotez le téléviseur depuis le portable.</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">Site web</a> |
+  <a href="https://pardacast.vercel.app">Site web</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">Télécharger</a>
 </p>
 

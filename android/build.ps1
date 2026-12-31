@@ -1,4 +1,4 @@
-# Builds out\parda.apk, with the TV helper from ..\tv\src inside it. Needs what tools\sdk.ps1 finds.
+# Builds out\parda.apk, with the TV helper from ..\tv\src and the TV app inside it (build tv-app first). Needs what tools\sdk.ps1 finds.
 # The APK is signed with parda-phone.keystore, made on first use. Keep that file: Android only
 # updates an app signed with the same key. -Debuggable lets "adb shell run-as" into the app for testing.
 param([switch]$Debuggable)
@@ -28,6 +28,8 @@ Invoke-JavaCompile $helper (Get-Sources (Join-Path $PSScriptRoot "..\tv\src"))
 & java -cp (Join-Path $bt "lib\dx.jar") com.android.dx.command.Main --dex --min-sdk-version=26 `
     "--output=$assets\parda.jar" $helper
 if ($LASTEXITCODE) { throw "dex failed" }
+
+Copy-Item (Join-Path $PSScriptRoot "..\out\parda-tv.apk") $assets
 
 & "$bt\aapt.exe" package -f -m -J $gen -M $manifest -S $res -I $Sdk.AndroidJar
 if ($LASTEXITCODE) { throw "aapt resources failed" }

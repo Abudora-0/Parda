@@ -600,6 +600,8 @@ void settingsPage(App& app) {
                box(24, 420, 470, 44), Font::Small, color::Muted, Align::Left, 1, true);
     }
 
+    plainButton(app, box(24, 564, 200, 40), L"How to set up a TV", [] { openSetupGuide(); });
+
     g.line(532, 80, 532, 612, color::Raised);
     g.text(L"Preferences", box(556, 76, 300, 26), Font::Heading, color::Ivory);
     toggle(app, box(556, 110, 460, 34), L"Keep running in the tray when closed", app.settings.closeToTray,

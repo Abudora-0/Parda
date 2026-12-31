@@ -60,6 +60,8 @@ final class Link {
     }
 
     private static final String REMOTE_JAR = "/data/local/tmp/parda.jar";
+    private static final String REMOTE_APK = "/data/local/tmp/parda-tv.apk";
+    private static final int INSTALL_TIMEOUT_MS = 120000;
     private static final int CONNECT_TIMEOUT_MS = 3000;
     private static final int SILENCE_TIMEOUT_MS = 8000;
     private static final int CODE_TIMEOUT_MS = 120000;
@@ -451,6 +453,24 @@ final class Link {
         OutputStream stream = socket.getOutputStream();
         stream.write(token.toString().getBytes(Protocol.UTF8));
         out = stream;
+    }
+
+    /**
+     * Installs an app over a connection of its own, so the remote keeps working meanwhile.
+     * Blocks, and expects a TV that has already allowed this phone.
+     */
+    boolean install(Tv target, byte[] apk) throws IOException, GeneralSecurityException {
+        try (Socket control = new Socket()) {
+            Adb adb = Adb.connect(control, target.host, target.port, AdbKey.load(keyFile), new Runnable() {
+                @Override
+                public void run() {
+                }
+            });
+            // Old TVs take a while to install anything.
+            control.setSoTimeout(INSTALL_TIMEOUT_MS);
+            adb.push(apk, REMOTE_APK);
+            return adb.open("exec:pm install -r " + REMOTE_APK + "; rm " + REMOTE_APK).readAll().contains("Success");
+        }
     }
 
     // Skips anything app_process prints before the helper reports "TVC1" and its port.

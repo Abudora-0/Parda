@@ -9,7 +9,7 @@
 <p align="center">Windows لیپ ٹاپ کو Android TV پر کاسٹ کریں اور TV کو لیپ ٹاپ سے چلائیں۔</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">ویب سائٹ</a> |
+  <a href="https://pardacast.vercel.app">ویب سائٹ</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">ڈاؤن لوڈ</a>
 </p>
 

@@ -33,7 +33,7 @@ Both devices have to be on the same Wi-Fi. The app opens on Settings and looks f
 | Remote | Round pad and OK, Back, Home, Menu, playback, volume, mute, and typing on the TV. Holding a key holds it on the TV. The phone's volume buttons change the TV volume here. |
 | Cast | Start and stop, 60 or 30 fps, phone sound on or off, delay and bit rate while casting. |
 | Apps | The TV's apps with their pictures. Tap to open. |
-| Settings | Saved TVs, finding new ones, typing an address, how long before the TV is let go. |
+| Settings | Saved TVs, finding new ones, typing an address, how long before the TV is let go, and **Put Parda on TV** for an ADB TV. |
 
 A Parda app TV takes casting, playback and volume only, so the rest is hidden for it.
 

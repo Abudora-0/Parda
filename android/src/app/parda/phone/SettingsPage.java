@@ -1,6 +1,9 @@
 package app.parda.phone;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -14,12 +17,16 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.List;
 
 /** Saved TVs, finding new ones and the little there is to set. */
 final class SettingsPage extends Ui.Page {
+    private static final String SETUP_GUIDE = "https://pardacast.vercel.app/setup";
+
     private final LinearLayout saved;
+    private final TextView install;
     private final LinearLayout found;
     private final TextView find;
     private final Controls.Segmented idle;
@@ -27,6 +34,7 @@ final class SettingsPage extends Ui.Page {
     private final Handler main = new Handler(Looper.getMainLooper());
     private int searching;
     private boolean searched;
+    private boolean installing;
     private String shown = "?";
 
     SettingsPage(final MainActivity activity) {
@@ -34,6 +42,14 @@ final class SettingsPage extends Ui.Page {
         body.addView(Theme.heading(activity, "Your TVs"));
         saved = Theme.column(activity);
         body.addView(saved, Theme.below(body, 8));
+        install = Theme.plainButton(activity, "");
+        install.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                installOnTv();
+            }
+        });
+        body.addView(install, Theme.below(body, 8));
 
         find = Theme.primaryButton(activity, "Find TVs");
         find.setOnClickListener(new View.OnClickListener() {
@@ -78,6 +94,14 @@ final class SettingsPage extends Ui.Page {
         beside.leftMargin = Theme.dp(activity, 8);
         manual.addView(connect, beside);
         body.addView(manual, Theme.below(body, 16));
+        TextView help = Theme.plainButton(activity, "How to set up a TV");
+        help.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openGuide();
+            }
+        });
+        body.addView(help, Theme.below(body, 8));
 
         body.addView(Theme.heading(activity, "Free the TV's memory after"), Theme.below(body, 28));
         idle = new Controls.Segmented(activity, new Controls.Pick() {
@@ -109,6 +133,43 @@ final class SettingsPage extends Ui.Page {
         } catch (PackageManager.NameNotFoundException e) {
             return "";
         }
+    }
+
+    private void openGuide() {
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SETUP_GUIDE)));
+        } catch (ActivityNotFoundException e) {
+            activity.toast("Open pardacast.vercel.app/setup in a browser");
+        }
+    }
+
+    private void installOnTv() {
+        final Tv tv = app.store.current();
+        if (tv == null || installing) return;
+        installing = true;
+        update();
+        new Thread("install") {
+            @Override
+            public void run() {
+                boolean done = false;
+                try {
+                    done = app.link.install(tv, app.asset("parda-tv.apk"));
+                } catch (IOException e) {
+                    Log.w("parda", "install", e);
+                } catch (GeneralSecurityException e) {
+                    Log.w("parda", "install", e);
+                }
+                final String result = done ? "Installed. Open Parda on the TV." : "Could not install on the TV";
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        installing = false;
+                        activity.toast(result);
+                        update();
+                    }
+                });
+            }
+        }.start();
     }
 
     // A typed address is always an ADB TV: the TV app is found by searching.
@@ -194,9 +255,15 @@ final class SettingsPage extends Ui.Page {
         int minutes = app.store.idleMinutes();
         idle.choose(minutes == 1 ? 0 : minutes == 15 ? 2 : 1);
 
+        Tv current = app.store.current();
+        boolean canInstall = current != null && current.kind == Tv.ADB && app.link.state() == Link.State.CONNECTED;
+        install.setVisibility(canInstall || installing ? View.VISIBLE : View.GONE);
+        install.setText(installing ? "Installing on the TV..." : "Put Parda on TV");
+        install.setEnabled(!installing);
+        install.setAlpha(installing ? 0.6f : 1);
+
         // Rows are only rebuilt when they would look different.
         StringBuilder signature = new StringBuilder();
-        Tv current = app.store.current();
         for (Tv tv : app.store.tvs) signature.append(tv.name).append(tv.address()).append(tv == current);
         for (Tv tv : results) signature.append(tv.address()).append(tv.kind);
         signature.append(searching);

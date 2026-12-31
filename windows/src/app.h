@@ -106,5 +106,6 @@ void cancelPairing(App& app);
 void showToast(App& app, const std::wstring& message);
 void openLog();
 void openWebsite();
+void openSetupGuide();
 void minimizeWindow(App& app);
 void closeWindow(App& app);

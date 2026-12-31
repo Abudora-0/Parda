@@ -9,7 +9,7 @@
 <p align="center">اعرض شاشة حاسوب Windows المحمول على Android TV وتحكم في التلفاز من الحاسوب.</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">الموقع</a> |
+  <a href="https://pardacast.vercel.app">الموقع</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">تنزيل</a>
 </p>
 

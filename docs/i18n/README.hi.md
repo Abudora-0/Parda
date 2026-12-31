@@ -7,7 +7,7 @@
 <p align="center">Windows लैपटॉप को Android TV पर कास्ट करें और TV को लैपटॉप से चलाएँ।</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">वेबसाइट</a> |
+  <a href="https://pardacast.vercel.app">वेबसाइट</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">डाउनलोड</a>
 </p>
 

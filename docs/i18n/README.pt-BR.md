@@ -7,7 +7,7 @@
 <p align="center">Transmita um notebook Windows para uma Android TV e controle a TV pelo notebook.</p>
 
 <p align="center">
-  <a href="https://parda-black.vercel.app">Site</a> |
+  <a href="https://pardacast.vercel.app">Site</a> |
   <a href="https://github.com/Abudora-0/Parda/releases/latest/download/PardaSetup.exe">Baixar</a>
 </p>
 
